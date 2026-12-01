@@ -1,25 +1,42 @@
 {
-  "source": "Read from the Adaption web app (Data evaluation step and dataset page), 2026-12-01",
-  "upload_id": "af391319-a7bc-462b-ba3f-105cf40f018b",
-  "dataset_id": "065a38e9-7a35-4079-ae72-c203a0dceceb",
-  "before": {
-    "rows": 70,
-    "grade": "C",
-    "score_out_of_10": 6,
-    "percentile_in_science_domain": 7.5,
-    "average_prompt_words": 9.5,
-    "average_completion_words": 26.5,
-    "domain": "Science (82%), Medical (6%), How-to (4%)",
-    "language": "English (100%)"
+  "source": "Read from the Adaption web app (Data evaluation step and each dataset's Measure tab), 2026-12-01",
+  "run_1": {
+    "dataset_id": "065a38e9-7a35-4079-ae72-c203a0dceceb",
+    "input": "data/seed.jsonl (70 rows)",
+    "settings": {
+      "training_type": "Instruction dataset",
+      "recipes_on": ["Prompt Rephrase", "Prompt Deduplication", "Prompt Metadata Injection", "House Special", "Hallucination mitigation"],
+      "recipes_off": ["Reasoning traces", "Checklist verification"],
+      "length": "Concise",
+      "blueprint": "v1 (see README)",
+      "expand": {"same_task_rows": 430, "same_domain_rows": 0, "other_domain_rows": 0}
+    },
+    "cost_credits": 6,
+    "output_rows": 497,
+    "adaption_quality": {
+      "score_before": 6.0, "score_after": 7.4, "relative_improvement_pct": 23.3,
+      "grade_before": "C", "grade_after": "B",
+      "percentile_before": 7.5, "percentile_after": 14.4
+    }
   },
-  "run": {
-    "training_type": "Instruction dataset",
-    "recipes_on": ["Prompt Rephrase", "Prompt Deduplication", "Prompt Metadata Injection", "House Special", "Hallucination mitigation"],
-    "recipes_off": ["Reasoning traces", "Checklist verification"],
-    "length": "Concise",
-    "expand": {"same_task_rows": 430, "same_domain_rows": 0, "other_domain_rows": 0},
-    "expected_output_rows": 500,
-    "cost_credits": 6
-  },
-  "after": null
+  "run_2": {
+    "dataset_id": "fa68cd42-b53c-46f9-8fd6-22c998b5f2ff",
+    "input": "data/run2_input_reviewed_160.jsonl (the 160 reviewed rows from run 1)",
+    "settings": {
+      "training_type": "Instruction dataset",
+      "recipes_on": ["Prompt Deduplication", "House Special", "Hallucination mitigation"],
+      "recipes_off": ["Prompt Rephrase", "Prompt Metadata Injection", "Reasoning traces", "Checklist verification"],
+      "length": "Concise",
+      "blueprint": "v2 (see README)",
+      "expand": "none"
+    },
+    "cost_credits": 2,
+    "output_rows": 160,
+    "adaption_quality": {
+      "score_before": 6.0, "score_after": 4.8, "relative_improvement_pct": -20.0,
+      "grade_before": "C", "grade_after": "D",
+      "percentile_before": 7.5, "percentile_after": 6.9
+    },
+    "decision": "Rejected after review; not used in the final dataset."
+  }
 }

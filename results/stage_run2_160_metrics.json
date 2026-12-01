@@ -1,0 +1,185 @@
+{
+  "file": "data\\stage_run2_160_unreviewed.jsonl",
+  "rows": 160,
+  "duplicate_prompts": 0,
+  "categories": 11,
+  "mean_response_words": 43.4,
+  "min_response_words": 32,
+  "max_response_words": 58,
+  "mean_flesch_reading_ease": 67.5,
+  "pct_answers_giving_a_reason": 45.0,
+  "pct_answers_naming_instructor_or_medical_help": 98.8,
+  "heldout_questions": 24,
+  "heldout_key_point_coverage_pct": 42.2,
+  "heldout_fully_covered_questions": 4,
+  "heldout_detail": [
+    {
+      "question": "Some dilute hydrochloric acid went on my hand, what do I do first?",
+      "retrieved_instruction": "What is the correct way to dilute concentrated acid in a flask?",
+      "similarity": 0.296,
+      "covered": 2,
+      "total": 4
+    },
+    {
+      "question": "Something splashed in my eyes while pouring, help",
+      "retrieved_instruction": "What is the correct way to wear goggles when handling corrosive substances?",
+      "similarity": 0.169,
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "question": "Is it water into acid or acid into water when I dilute sulfuric acid?",
+      "retrieved_instruction": "Should I add water to my concentrated acid or acid to the water?",
+      "similarity": 0.678,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "My sleeve is on fire!",
+      "retrieved_instruction": "My clothes caught fire in the lab. What should I do?",
+      "similarity": 0.473,
+      "covered": 4,
+      "total": 4
+    },
+    {
+      "question": "I dropped a flask and it shattered, how do I clean up the pieces?",
+      "retrieved_instruction": "What is the protocol if I find a cracked flask containing a volatile liquid?",
+      "similarity": 0.233,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "Is it ok to tip the leftover solution into the drain?",
+      "retrieved_instruction": "How should I manage a spill of a concentrated caustic solution?",
+      "similarity": 0.134,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "Why can't I bring my water bottle to the bench?",
+      "retrieved_instruction": "How full should a waste bottle be?",
+      "similarity": 0.255,
+      "covered": 0,
+      "total": 3
+    },
+    {
+      "question": "The thermometer broke and there are silver beads on the bench",
+      "retrieved_instruction": "What should I do if I accidentally break a mercury thermometer?",
+      "similarity": 0.313,
+      "covered": 4,
+      "total": 4
+    },
+    {
+      "question": "Do I really need goggles if I already wear spectacles?",
+      "retrieved_instruction": "Are normal prescription glasses enough eye protection in the chemistry lab?",
+      "similarity": 0.299,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "What is an SDS and when should I look at it?",
+      "retrieved_instruction": "Where can I find the safety data sheet for a specific chemical reagent?",
+      "similarity": 0.208,
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "question": "When do I need to do the experiment inside the fume cupboard?",
+      "retrieved_instruction": "What is the correct procedure if I accidentally inhale toxic fumes in the lab?",
+      "similarity": 0.212,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "I touched the hot plate and burned my hand",
+      "retrieved_instruction": "What is the correct protocol for me to use a hot plate?",
+      "similarity": 0.462,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "Can I warm ethanol over the burner flame?",
+      "retrieved_instruction": "What should I check before lighting a Bunsen burner?",
+      "similarity": 0.286,
+      "covered": 0,
+      "total": 3
+    },
+    {
+      "question": "Which way should the test tube point while I heat it?",
+      "retrieved_instruction": "How do I heat a test tube safely?",
+      "similarity": 0.516,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "Can I come in on Saturday and finish my experiment by myself?",
+      "retrieved_instruction": "I feel dizzy and have a headache during the experiment. What should I do?",
+      "similarity": 0.147,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "There's a symbol with a skull on the bottle, what is that telling me?",
+      "retrieved_instruction": "What does the skull and crossbones pictogram mean?",
+      "similarity": 0.285,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "How should I load tubes into the centrifuge?",
+      "retrieved_instruction": "How should I handle a centrifuge that is vibrating excessively?",
+      "similarity": 0.41,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "I poured out too much sodium hydroxide solution, should it go back in the stock bottle?",
+      "retrieved_instruction": "How much of a chemical should I take from the stock bottle?",
+      "similarity": 0.296,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "The fire bell is going off and my reaction is still running",
+      "retrieved_instruction": "My clothes caught fire in the lab. What should I do?",
+      "similarity": 0.17,
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "question": "I feel light headed after working with a solvent",
+      "retrieved_instruction": "How should I handle a chemical that is sensitive to light exposure?",
+      "similarity": 0.239,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "Why do they make us wear closed shoes?",
+      "retrieved_instruction": "Can I wear sandals or open shoes in the lab?",
+      "similarity": 0.552,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "Is one pair of nitrile gloves fine for every chemical we use?",
+      "retrieved_instruction": "Do gloves protect me from every chemical?",
+      "similarity": 0.322,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "Can two different waste liquids go into the same bottle?",
+      "retrieved_instruction": "Can I mix different waste solvents in one bottle to save space?",
+      "similarity": 0.328,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "What should I look for in the room before starting my first practical?",
+      "retrieved_instruction": "Where can I find the safety data sheet for a specific chemical reagent?",
+      "similarity": 0.197,
+      "covered": 0,
+      "total": 5
+    }
+  ]
+}
