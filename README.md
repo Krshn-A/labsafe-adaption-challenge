@@ -66,7 +66,8 @@ python scripts/evaluate.py --compare results/seed_metrics.json results/adapted_m
 
 ## Demo
 
-- Browser: open `index.html` through a web server (`python -m http.server`, then http://localhost:8000). It retrieves the best answer in the browser; nothing typed is sent anywhere.
+- Live: https://krshn-a.github.io/labsafe-adaption-challenge/
+- Locally in a browser: open `index.html` through a web server (`python -m http.server`, then http://localhost:8000). It retrieves the best answer in the browser; nothing typed is sent anywhere.
 - Command line: `python scripts/ask.py "acid on my hand"`
 
 The demo is a retrieval assistant over the dataset, not a fine-tuned model. No model was trained with AutoScientist.
