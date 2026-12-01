@@ -7,12 +7,13 @@ Submission for the Adaption Dataset Challenge (Hackyard x Adaption, Nov 16 to De
 
 ## Summary
 
-We wrote a 70-row seed of lab safety questions and answers, ran it through Adaption's Adaptive Data twice, and reviewed every row that came back.
+We wrote a 70-row seed of lab safety questions and answers, ran it through Adaption's Adaptive Data (three adaptation runs and one translation run), and reviewed every row that came back.
 
 - Adaption's expansion turned 70 rows into 497. After row-by-row review, 90 of the 427 generated rows were safe and in scope. The final dataset is 160 reviewed rows, up from 70.
 - Adaption's own quality grade for run 1 rose from C to B (score 6.0 to 7.4).
 - On our own held-out test, fixed before any run, the assistant did **not** improve: key-point coverage is 65.1% for the final dataset against 66.3% for the seed. Unreviewed Adaption output scored lower (55.4%, 50.6% and 42.2%).
 - Adaption's Translate then produced a Hindi version of the reviewed rows. An English-only assistant answered 0 of 24 Hindi student questions; with the Hindi rows it returns an on-topic answer for 16 of 24.
+- Adaption's score tracked length and thoroughness more than fitness for our users: the highest score (7.5) went to 461-word answers, the lowest (4.8) to the shortest, plainest ones.
 - The main lesson: a platform quality score going up did not mean the safety advice got better. Several rewritten answers dropped first-aid steps, and eight generated answers were unsafe. Row-by-row review was what made the output usable.
 
 ## Use case and users
@@ -76,6 +77,12 @@ The keep and drop lists are in `scripts/clean_adapted.py`, by row number of the 
 
 Result: **rejected.** Answers were easier to read, but the rewrite invented details ("look for the binder on the lab wall"), gave some wrong advice (flush a bench spill with water for 15 minutes; move a cracked flask with tongs) and still added an instructor sentence to 98.8% of answers. Adaption's own score also fell (6.0 to 4.8, grade C to D). Run 2 output is kept in the repo for transparency but is not in the final dataset.
 
+### Run 4: Adaption's default recipe, no Blueprint
+
+Because both rewrite passes used a Blueprint we wrote, we also ran Adaption's defaults (Deduplication, House Special, Hallucination mitigation, no Blueprint, no length setting) on the same 160 reviewed rows. Cost: 2 credits.
+
+Result: Adaption's best score for this project (6.0 to 7.5, grade B, percentile 7.5 to 24.6), and the answers we sampled were accurate and thorough. But they average 461 words with headings and bullet lists (up to 995 words), against 26 in the seed. On our held-out test they score the same as the final dataset (65.1%). An answer that takes two minutes to read is the wrong shape for a student with acid on their hand, and reviewing about 74,000 words of new safety text was beyond what we could do carefully, so run 4 is **not used** in the final dataset. It is in the repo unreviewed.
+
 ### Run 3: translate the reviewed rows into Hindi
 
 - Input: the 160 reviewed English rows. Expand Your Dataset, Translate, Hindi, 100% of rows. Cost: 2 credits. Output: 320 rows (160 original, 160 Hindi).
@@ -100,6 +107,7 @@ The held-out questions and the scoring code were committed in [`52a2cdb`](https:
 | Run 1, all 497 rows, unreviewed | 497 | B (7.4), see note | 50.6% | 6 | 29.7 | 52.3 |
 | **Final: run 1 after review** | **160** | scored C (6.0) when re-uploaded | **65.1%** | **9** | **46.7** | **51.2** |
 | Run 2, unreviewed (rejected) | 160 | D (4.8) | 42.2% | 4 | 67.5 | 43.4 |
+| Run 4, default recipe, unreviewed (not used) | 160 | B (7.5) | 65.1% | 10 | 48.9 | 461.1 |
 
 Note on the run 1 grade: Adaption reports one score for the run (6.0 to 7.4). Its Measure tab labels that version "Adapted, 70 rows" while showing a dataset size of 497, so we cannot tell whether the score covers the 70 rewritten rows or all 497.
 

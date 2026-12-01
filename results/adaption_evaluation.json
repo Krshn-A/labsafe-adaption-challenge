@@ -69,6 +69,33 @@
     },
     "decision": "Rejected after review; not used in the final dataset."
   },
+  "run_4": {
+    "dataset_id": "5fc5ce34-559a-4619-b10f-ef154303e926",
+    "input": "data/run4_input_reviewed_160.jsonl (the 160 reviewed rows)",
+    "settings": {
+      "training_type": "Instruction dataset",
+      "recipes_on": [
+        "Prompt Deduplication",
+        "House Special",
+        "Hallucination mitigation"
+      ],
+      "blueprint": "none (Adaption defaults)",
+      "length": "default",
+      "expand": "none"
+    },
+    "cost_credits": 2,
+    "output_rows": 160,
+    "adaption_quality": {
+      "score_before": 6.0,
+      "score_after": 7.5,
+      "relative_improvement_pct": 25.0,
+      "grade_before": "C",
+      "grade_after": "B",
+      "percentile_before": 7.5,
+      "percentile_after": 24.6
+    },
+    "decision": "Not used: answers average 461 words, which does not fit a quick-reference assistant, and were not reviewed."
+  },
   "run_3": {
     "dataset_id": "cb1bafb6-97c7-4790-b426-ac5c30929f03",
     "input": "data/translate_input_160_en.jsonl (the 160 reviewed rows)",
