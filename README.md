@@ -20,7 +20,7 @@ Format: JSONL with `instruction`, `response` and `category` columns.
 
 ### Source and licence
 
-The seed and the held-out questions were written from scratch for this project. They restate widely taught general lab safety practice and copy no text from any handbook or website. No personal or confidential data is included. Released under CC BY 4.0 (see `LICENSE`).
+The seed and the held-out questions were written from scratch for this project, not copied or scraped. They restate widely taught general lab safety practice and copy no text from any handbook or website. No personal or confidential data is included. Released under CC BY 4.0 (see `LICENSE`).
 
 ## How Adaption was used
 
@@ -75,7 +75,7 @@ The demo is a retrieval assistant over the dataset, not a fine-tuned model. No m
 ## Limitations
 
 - General guidance only. Local lab rules, the instructor and the safety data sheet always take priority.
-- The seed is small (70 rows) and written by one student; it has not been reviewed by a safety officer.
+- The seed is small (70 rows) and has not been reviewed by a safety officer.
 - English only.
 - The keyword-based held-out metric rewards answers containing expected words; it does not judge correctness of anything beyond those key points.
 - The retrieval demo returns the closest stored answer, so it cannot handle questions outside the dataset's topics; it declines when similarity is low.

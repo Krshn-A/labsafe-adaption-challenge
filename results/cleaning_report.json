@@ -1,0 +1,13 @@
+{
+  "raw_export_rows": 497,
+  "seed_rows": 70,
+  "seed_answers_adapted_kept": 40,
+  "seed_answers_adapted_rejected_original_kept": 30,
+  "generated_rows": 427,
+  "generated_out_of_scope_dropped": 259,
+  "generated_in_scope": 168,
+  "generated_in_scope_dropped_unsafe_answer": 8,
+  "generated_in_scope_dropped_non_answer_duplicate_or_too_advanced": 70,
+  "generated_kept": 90,
+  "cleaned_rows": 160
+}

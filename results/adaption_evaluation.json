@@ -1,0 +1,25 @@
+{
+  "source": "Read from the Adaption web app (Data evaluation step and dataset page), 2026-12-01",
+  "upload_id": "af391319-a7bc-462b-ba3f-105cf40f018b",
+  "dataset_id": "065a38e9-7a35-4079-ae72-c203a0dceceb",
+  "before": {
+    "rows": 70,
+    "grade": "C",
+    "score_out_of_10": 6,
+    "percentile_in_science_domain": 7.5,
+    "average_prompt_words": 9.5,
+    "average_completion_words": 26.5,
+    "domain": "Science (82%), Medical (6%), How-to (4%)",
+    "language": "English (100%)"
+  },
+  "run": {
+    "training_type": "Instruction dataset",
+    "recipes_on": ["Prompt Rephrase", "Prompt Deduplication", "Prompt Metadata Injection", "House Special", "Hallucination mitigation"],
+    "recipes_off": ["Reasoning traces", "Checklist verification"],
+    "length": "Concise",
+    "expand": {"same_task_rows": 430, "same_domain_rows": 0, "other_domain_rows": 0},
+    "expected_output_rows": 500,
+    "cost_credits": 6
+  },
+  "after": null
+}

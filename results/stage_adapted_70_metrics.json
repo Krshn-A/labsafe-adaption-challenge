@@ -1,0 +1,185 @@
+{
+  "file": "data\\stage_adapted_70_unreviewed.jsonl",
+  "rows": 70,
+  "duplicate_prompts": 0,
+  "categories": 10,
+  "mean_response_words": 50.7,
+  "min_response_words": 27,
+  "max_response_words": 104,
+  "mean_flesch_reading_ease": 36.8,
+  "pct_answers_giving_a_reason": 42.9,
+  "pct_answers_naming_instructor_or_medical_help": 62.9,
+  "heldout_questions": 24,
+  "heldout_key_point_coverage_pct": 55.4,
+  "heldout_fully_covered_questions": 8,
+  "heldout_detail": [
+    {
+      "question": "Some dilute hydrochloric acid went on my hand, what do I do first?",
+      "retrieved_instruction": "When diluting acid, do I add acid to water or water to acid?",
+      "similarity": 0.307,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "Something splashed in my eyes while pouring, help",
+      "retrieved_instruction": "What should I do if a chemical splashes on my skin?",
+      "similarity": 0.153,
+      "covered": 2,
+      "total": 4
+    },
+    {
+      "question": "Is it water into acid or acid into water when I dilute sulfuric acid?",
+      "retrieved_instruction": "When diluting acid, do I add acid to water or water to acid?",
+      "similarity": 0.687,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "My sleeve is on fire!",
+      "retrieved_instruction": "My clothes caught fire in the lab. What should I do?",
+      "similarity": 0.513,
+      "covered": 4,
+      "total": 4
+    },
+    {
+      "question": "I dropped a flask and it shattered, how do I clean up the pieces?",
+      "retrieved_instruction": "I spilled a little acid on the bench. What should I do?",
+      "similarity": 0.192,
+      "covered": 0,
+      "total": 3
+    },
+    {
+      "question": "Is it ok to tip the leftover solution into the drain?",
+      "retrieved_instruction": "Can I pour leftover chemicals down the sink?",
+      "similarity": 0.354,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "Why can't I bring my water bottle to the bench?",
+      "retrieved_instruction": "Can I use my phone during an experiment?",
+      "similarity": 0.248,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "The thermometer broke and there are silver beads on the bench",
+      "retrieved_instruction": "Can I use my phone during an experiment?",
+      "similarity": 0.193,
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "question": "Do I really need goggles if I already wear spectacles?",
+      "retrieved_instruction": "Why do I have to wear safety goggles even when I am only watching?",
+      "similarity": 0.261,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "What is an SDS and when should I look at it?",
+      "retrieved_instruction": "What is a safety data sheet?",
+      "similarity": 0.339,
+      "covered": 3,
+      "total": 4
+    },
+    {
+      "question": "When do I need to do the experiment inside the fume cupboard?",
+      "retrieved_instruction": "When should I work in a fume hood?",
+      "similarity": 0.26,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "I touched the hot plate and burned my hand",
+      "retrieved_instruction": "I burned my finger on a hot plate. What should I do?",
+      "similarity": 0.361,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "Can I warm ethanol over the burner flame?",
+      "retrieved_instruction": "Is a hot plate safer than a Bunsen burner?",
+      "similarity": 0.218,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "Which way should the test tube point while I heat it?",
+      "retrieved_instruction": "How do I heat a test tube safely?",
+      "similarity": 0.494,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "Can I come in on Saturday and finish my experiment by myself?",
+      "retrieved_instruction": "Can I use my phone during an experiment?",
+      "similarity": 0.192,
+      "covered": 1,
+      "total": 3
+    },
+    {
+      "question": "There's a symbol with a skull on the bottle, what is that telling me?",
+      "retrieved_instruction": "What does the skull and crossbones pictogram mean?",
+      "similarity": 0.348,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "How should I load tubes into the centrifuge?",
+      "retrieved_instruction": "How do I use a centrifuge safely?",
+      "similarity": 0.412,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "I poured out too much sodium hydroxide solution, should it go back in the stock bottle?",
+      "retrieved_instruction": "I took too much reagent from the bottle. Can I pour the extra back?",
+      "similarity": 0.254,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "The fire bell is going off and my reaction is still running",
+      "retrieved_instruction": "What is a fire blanket for?",
+      "similarity": 0.282,
+      "covered": 0,
+      "total": 4
+    },
+    {
+      "question": "I feel light headed after working with a solvent",
+      "retrieved_instruction": "A large amount of solvent spilled on the floor. What should I do?",
+      "similarity": 0.148,
+      "covered": 1,
+      "total": 4
+    },
+    {
+      "question": "Why do they make us wear closed shoes?",
+      "retrieved_instruction": "Can I wear sandals or open shoes in the lab?",
+      "similarity": 0.446,
+      "covered": 3,
+      "total": 3
+    },
+    {
+      "question": "Is one pair of nitrile gloves fine for every chemical we use?",
+      "retrieved_instruction": "Do gloves protect me from every chemical?",
+      "similarity": 0.315,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "Can two different waste liquids go into the same bottle?",
+      "retrieved_instruction": "Can I mix different waste solvents in one bottle to save space?",
+      "similarity": 0.272,
+      "covered": 2,
+      "total": 3
+    },
+    {
+      "question": "What should I look for in the room before starting my first practical?",
+      "retrieved_instruction": "What safety equipment should I locate on my first day in the lab?",
+      "similarity": 0.176,
+      "covered": 5,
+      "total": 5
+    }
+  ]
+}
