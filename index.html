@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabSafe Assistant</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#fff; --ink:#1c2420; --muted:#5d6b64; --accent:#0f6b4f; --line:#d9dfda; --warn:#8a4b00; --warnbg:#fff4df; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141917; --card:#1d2421; --ink:#e8eeea; --muted:#9aa9a1; --accent:#5fd0a6; --line:#2e3833; --warn:#ffcf87; --warnbg:#3a2c12; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 16px; }
+  .warn { background:var(--warnbg); color:var(--warn); padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; min-width:0; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  button { padding:12px 18px; font:inherit; color:#fff; background:#0f6b4f; border:0; border-radius:8px; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .chips button { background:var(--card); color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
+  .answer { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:12px; }
+  .answer .q { color:var(--muted); font-size:.9rem; margin-bottom:6px; }
+  .answer .m { color:var(--muted); font-size:.8rem; margin-top:10px; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LabSafe Assistant</h1>
+  <p class="sub">Plain-language chemistry lab safety answers for first-year undergraduates.</p>
+  <div class="warn">In an emergency, alert your lab instructor first. This assistant supports your lab's rules; it does not replace them.</div>
+  <form id="form">
+    <input id="q" placeholder="e.g. acid splashed on my hand" autocomplete="off" aria-label="Your question">
+    <button type="submit">Ask</button>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+  <footer id="foot">Loading dataset…</footer>
+</main>
+<script>
+const STOP = new Set("a an the i my me is are was do does did to of in on at for and or it this that what when why how can should with be if you your we they there from as into".split(" "));
+const PROMPT = ["instruction","prompt","question","input"], RESPONSE = ["response","completion","output","answer"];
+const MIN_SIMILARITY = 0.12;
+const tokens = t => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w));
+let rows = [], idf = {}, vectors = [];
+
+function vector(toks) {
+  const tf = {}; toks.forEach(t => tf[t] = (tf[t] || 0) + 1);
+  const v = {}; let norm = 0;
+  for (const t in tf) { v[t] = tf[t] * (idf[t] || 0); norm += v[t] * v[t]; }
+  norm = Math.sqrt(norm) || 1;
+  for (const t in v) v[t] /= norm;
+  return v;
+}
+function build(data) {
+  rows = data;
+  const docs = rows.map(r => tokens(r.instruction + " " + r.response)), df = {};
+  docs.forEach(d => new Set(d).forEach(t => df[t] = (df[t] || 0) + 1));
+  for (const t in df) idf[t] = Math.log((docs.length + 1) / (df[t] + 1)) + 1;
+  vectors = docs.map(vector);
+}
+function best(question) {
+  const q = vector(tokens(question)); let top = -1, idx = 0;
+  vectors.forEach((v, i) => { let s = 0; for (const t in q) s += q[t] * (v[t] || 0); if (s > top) { top = s; idx = i; } });
+  return [rows[idx], top];
+}
+function parse(text) {
+  return text.split("\n").filter(l => l.trim()).map(l => {
+    const raw = JSON.parse(l);
+    return { instruction: String(PROMPT.map(k => raw[k]).find(Boolean) || ""), response: String(RESPONSE.map(k => raw[k]).find(Boolean) || "") };
+  }).filter(r => r.instruction && r.response);
+}
+function ask(question) {
+  if (!question.trim() || !rows.length) return;
+  const [row, score] = best(question);
+  const card = document.createElement("div"); card.className = "answer";
+  const q = document.createElement("div"); q.className = "q"; q.textContent = question;
+  const a = document.createElement("div");
+  const m = document.createElement("div"); m.className = "m";
+  if (score < MIN_SIMILARITY) { a.textContent = "I don't have a reliable answer for that. Please ask your lab instructor."; }
+  else { a.textContent = row.response; m.textContent = "Matched: " + row.instruction; }
+  card.append(q, a, m);
+  document.getElementById("out").prepend(card);
+}
+async function load() {
+  for (const file of ["data/adapted.jsonl", "data/seed.jsonl"]) {
+    try {
+      const res = await fetch(file);
+      if (!res.ok) continue;
+      build(parse(await res.text()));
+      document.getElementById("foot").textContent = rows.length + " answers loaded from " + file + ". Retrieval runs in your browser; nothing you type is sent anywhere.";
+      return;
+    } catch (e) { /* try the next file */ }
+  }
+  document.getElementById("foot").textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server).";
+}
+["Acid splashed on my hand", "My sleeve caught fire", "Can I pour leftovers down the sink?", "What is an SDS?"].forEach(text => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => ask(text);
+  document.getElementById("chips").append(b);
+});
+document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("q"); ask(i.value); i.value = ""; });
+load();
+</script>
+</body>
+</html>
