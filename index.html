@@ -97,7 +97,7 @@ function ask(question) {
 async function load() {
   try { const s = await fetch("data/hindi_synonyms.json", { cache: "no-cache" }); if (s.ok) SYN = await s.json(); } catch (e) { /* demo still works without the word map */ }
   let all = [];
-  for (const file of ["data/adapted.jsonl", "data/labsafe_hi.jsonl"]) {
+  for (const file of ["data/adapted.jsonl", "data/labsafe_hi.jsonl", "data/team_added.jsonl"]) {
     try {
       const res = await fetch(file, { cache: "no-cache" });
       if (res.ok) all = all.concat(parse(await res.text()));

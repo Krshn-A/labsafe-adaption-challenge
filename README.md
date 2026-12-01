@@ -31,7 +31,8 @@ Users: first-year chemistry and chemical engineering students, and the teaching 
 | `data/labsafe_hi.jsonl` | 150 Hindi rows: Adaption's translation of the 160 reviewed rows, minus 10 removed by an automatic script check |
 | `data/heldout_eval_hi.jsonl` | 24 Hindi student questions (added after the runs) |
 | `data/heldout_eval_hi_colloquial.jsonl` | 14 Hindi questions in everyday phrasing (added after the runs) |
-| `data/hindi_synonyms.json` | Everyday-word map used by the demo: 419 variants mapped to 138 terms |
+| `data/hindi_synonyms.json` | Everyday-word map used by the demo: 445 variants mapped to 140 terms |
+| `data/team_added.jsonl` | Rows we wrote after user testing found a dangerous near-miss (sodium metal on skin was matched to the sodium hydroxide answer). Used by the demo only; not part of the evaluated datasets |
 | `data/heldout_eval.jsonl` | 24 held-out student questions with the key points a safe answer must contain |
 | `data/adaption_raw/` | Adaption's exports for both runs, unchanged. **Unreviewed, contains unsafe answers, not for use** |
 | `data/stage_*_unreviewed.jsonl` | Adaption's answers at each stage before review, used only for the comparison below. **Not for use** |
@@ -122,7 +123,7 @@ Note on the run 1 grade: Adaption reports one score for the run (6.0 to 7.4). It
 | English only (160 rows) | 0 of 24 (all declined) | 0 |
 | With Hindi rows (150 rows) | 24 of 24 | 16 of 24 |
 
-**Everyday phrasing.** Adaption's translation uses formal Hindi (अम्ल, रसायन, प्रयोगशाला), but students type the English word in Hindi script (एसिड, केमिकल, लैब), mix in English, or type Hindi in Roman letters ("acid haath pe gir gaya"). The demo therefore maps 419 everyday variants onto 138 terms the dataset uses (`data/hindi_synonyms.json`). On 14 everyday-phrased questions:
+**Everyday phrasing.** Adaption's translation uses formal Hindi (अम्ल, रसायन, प्रयोगशाला), but students type the English word in Hindi script (एसिड, केमिकल, लैब), mix in English, or type Hindi in Roman letters ("acid haath pe gir gaya"). The demo therefore maps 445 everyday variants onto 140 terms the dataset uses (`data/hindi_synonyms.json`). On 14 everyday-phrased questions:
 
 | Hindi dataset | Matched | On-topic answer |
 |---|---|---|
