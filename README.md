@@ -1,20 +1,41 @@
-# LabSafe: a plain-language lab safety assistant for first-year chemistry students
+# LabSafe: lab safety answers for first-year chemistry students, in English and Hindi
 
 Submission for the Adaption Dataset Challenge (Hackyard x Adaption, Nov 16 to Dec 6, 2026).
 
-- Live demo: https://krshn-a.github.io/labsafe-adaption-challenge/
-- Final dataset: [`data/adapted.jsonl`](data/adapted.jsonl) (160 English rows) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (150 Hindi rows)
+**[Try the live demo](https://krshn-a.github.io/labsafe-adaption-challenge/)** · Final dataset: [`data/adapted.jsonl`](data/adapted.jsonl) (English) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (Hindi)
 
-## Summary
+![Demo: the same question answered in English, Hindi and Roman-letter Hindi](docs/labsafe_demo.gif)
 
-We wrote a 70-row seed of lab safety questions and answers, ran it through Adaption's Adaptive Data (three adaptation runs and one translation run), and reviewed every row that came back.
+## Results at a glance
 
-- Adaption's expansion turned 70 rows into 497. After row-by-row review, 90 of the 427 generated rows were safe and in scope. The final dataset is 160 reviewed rows, up from 70.
-- Adaption's own quality grade for run 1 rose from C to B (score 6.0 to 7.4).
-- On our own held-out test, fixed before any run, the assistant did **not** improve: key-point coverage is 65.1% for the final dataset against 66.3% for the seed. Unreviewed Adaption output scored lower (55.4%, 50.6% and 42.2%).
-- Adaption's Translate then produced a Hindi version of the reviewed rows. An English-only assistant answered 0 of 24 Hindi student questions; with the Hindi rows it returns an on-topic answer for 16 of 24.
-- Adaption's score tracked length and thoroughness more than fitness for our users: the highest score (7.5) went to 461-word answers, the lowest (4.8) to the shortest, plainest ones.
-- The main lesson: a platform quality score going up did not mean the safety advice got better. Several rewritten answers dropped first-aid steps, and eight generated answers were unsafe. Row-by-row review was what made the output usable.
+We wrote a 70-row seed, ran it through Adaption four times (three Adaptive Data runs and one Translate run), and reviewed what came back before keeping any of it.
+
+| | Before (seed) | After |
+|---|---|---|
+| Reviewed English question-answer pairs | 70 | **160** |
+| Hindi question-answer pairs | 0 | **150** |
+| Hindi student questions answered on-topic (of 24) | 0 | **16** |
+| Everyday-phrased Hindi questions answered on-topic (of 14) | 7 without word map | **10** with word map |
+| Adaption quality grade, run 1 | C (6.0) | **B (7.4)** |
+| English held-out test, fixed before any run | 66.3% | 65.1% (no gain) |
+
+The Hindi checks were designed after the runs and judged by us; every match is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md). Details and caveats are in [Evaluation](#evaluation).
+
+## What we learned
+
+1. **Adaption's Translate was the clear win.** It carried our reviewed answers into Hindi without rewriting them, and it turned an assistant that could answer no Hindi question into one that answers most of them.
+2. **Expansion works as a source of candidates, not finished rows.** Of 427 generated rows, 259 were off-topic and 8 gave unsafe advice. 90 passed review.
+3. **A higher quality score did not mean safer advice.** Rewrite passes dropped first-aid steps and invented details even when the grade rose. Across four runs the score followed answer length: 7.5 for 461-word answers, 4.8 for the shortest and plainest.
+4. **Students do not type textbook Hindi.** The translation says अम्ल; students type एसिड, acid or "acid haath pe gir gaya". A small word map and testing by a Hindi-speaking chemistry student fixed matches the dataset alone could not.
+
+## How this maps to the judging criteria
+
+| Criterion | Where to look |
+|---|---|
+| Dataset quality and fit | [Dataset](#dataset): every kept row is in scope for a first-year teaching lab; unsafe and off-topic rows are removed and counted |
+| Measurable improvement | [Results at a glance](#results-at-a-glance) and [Evaluation](#evaluation), including the results that did not improve |
+| Clear problem, users and value | [Use case and users](#use-case-and-users) |
+| Clear write-up of decisions, results and limits | [How Adaption was used](#how-adaption-was-used) for each run and decision, and [Limitations](#limitations) |
 
 ## Use case and users
 
@@ -80,18 +101,18 @@ The keep and drop lists are in `scripts/clean_adapted.py`, by row number of the 
 
 Result: **rejected.** Answers were easier to read, but the rewrite invented details ("look for the binder on the lab wall"), gave some wrong advice (flush a bench spill with water for 15 minutes; move a cracked flask with tongs) and still added an instructor sentence to 98.8% of answers. Adaption's own score also fell (6.0 to 4.8, grade C to D). Run 2 output is kept in the repo for transparency but is not in the final dataset.
 
-### Run 4: Adaption's default recipe, no Blueprint
-
-Because both rewrite passes used a Blueprint we wrote, we also ran Adaption's defaults (Deduplication, House Special, Hallucination mitigation, no Blueprint, no length setting) on the same 160 reviewed rows. Cost: 2 credits.
-
-Result: Adaption's best score for this project (6.0 to 7.5, grade B, percentile 7.5 to 24.6), and the answers we sampled were accurate and thorough. But they average 461 words with headings and bullet lists (up to 995 words), against 26 in the seed. On our held-out test they score the same as the final dataset (65.1%). An answer that takes two minutes to read is the wrong shape for a student with acid on their hand, and reviewing about 74,000 words of new safety text was beyond what we could do carefully, so run 4 is **not used** in the final dataset. It is in the repo unreviewed.
-
 ### Run 3: translate the reviewed rows into Hindi
 
 - Input: the 160 reviewed English rows. Expand Your Dataset, Translate, Hindi, 100% of rows. Cost: 2 credits. Output: 320 rows (160 original, 160 Hindi).
 - Unlike the rewrite passes, translation kept the content of our reviewed answers. On the pairs we compared by hand, the Hindi carried the same steps and numbers as the English.
 - An automatic check (`scripts/build_hindi.py`) removed 10 of 160 Hindi rows: 7 contained stray characters from other scripts (Cyrillic, Chinese or Arabic letters inside a Hindi sentence) and 3 were mostly left in English. 150 rows remain.
 - Adaption returns the rows shuffled and without ids, so Hindi rows could not be paired automatically with their English source. The Hindi rows were screened automatically and spot-checked, not reviewed one by one.
+
+### Run 4: Adaption's default recipe, no Blueprint
+
+Because both rewrite passes used a Blueprint we wrote, we also ran Adaption's defaults (Deduplication, House Special, Hallucination mitigation, no Blueprint, no length setting) on the same 160 reviewed rows. Cost: 2 credits.
+
+Result: Adaption's best score for this project (6.0 to 7.5, grade B, percentile 7.5 to 24.6), and the answers we sampled were accurate and thorough. But they average 461 words with headings and bullet lists (up to 995 words), against 26 in the seed. On our held-out test they score the same as the final dataset (65.1%). An answer that takes two minutes to read is the wrong shape for a student with acid on their hand, and reviewing about 74,000 words of new safety text was beyond what we could do carefully, so run 4 is **not used** in the final dataset. It is in the repo unreviewed.
 
 ## Evaluation
 
