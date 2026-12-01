@@ -44,8 +44,8 @@ const STOP = new Set("a an the i my me is are was do does did to of in on at for
 const PROMPT = ["instruction","prompt","question","input"], RESPONSE = ["response","completion","output","answer"];
 const MIN_SIMILARITY = 0.12;
 const HI_STOP = new Set("है हैं हूँ था थी के का की को में से पर और या तो ही भी क्या कैसे क्यों कब कौन मैं मेरा मेरी मेरे मुझे मुझसे यह वह इस उस एक कर करूं करना करें चाहिए सकता सकते लिए अगर यदि".split(" "));
-const tokens = t => (t.toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+/g) || []).filter(w => !STOP.has(w) && !HI_STOP.has(w));
-let rows = [], idf = {}, vectors = [];
+const tokens = t => (t.toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+/g) || []).map(w => SYN[w] || w).filter(w => !STOP.has(w) && !HI_STOP.has(w));
+let rows = [], idf = {}, vectors = [], SYN = {};
 
 function vector(toks) {
   const tf = {}; toks.forEach(t => tf[t] = (tf[t] || 0) + 1);
@@ -86,6 +86,7 @@ function ask(question) {
   document.getElementById("out").prepend(card);
 }
 async function load() {
+  try { const s = await fetch("data/hindi_synonyms.json"); if (s.ok) SYN = await s.json(); } catch (e) { /* demo still works without the word map */ }
   let all = [];
   for (const file of ["data/adapted.jsonl", "data/labsafe_hi.jsonl"]) {
     try {
@@ -97,7 +98,7 @@ async function load() {
   build(all);
   document.getElementById("foot").textContent = rows.length + " answers loaded (English and Hindi). Hindi answers are machine-translated. Retrieval runs in your browser; nothing you type is sent anywhere.";
 }
-["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "मेरी आँख में रसायन चला गया", "क्या मैं अकेले प्रयोगशाला में काम कर सकता हूँ?"].forEach(text => {
+["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "केमिकल आँख में चला गया", "क्या मैं अकेले प्रयोगशाला में काम कर सकता हूँ?"].forEach(text => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => ask(text);
   document.getElementById("chips").append(b);
 });
