@@ -153,7 +153,9 @@ python scripts/evaluate.py --compare results/seed_metrics.json results/adapted_m
 - Locally in a browser: `python -m http.server`, then http://localhost:8000
 - Command line: `python scripts/ask.py "a chemical got in my eye"`
 
-The demo is a retrieval assistant over the final English and Hindi rows, not a fine-tuned model. It runs in the browser and sends nothing anywhere. No model was trained with AutoScientist: it needs about 1,000 rows, and we were not willing to pad a safety dataset with unreviewed rows to reach that.
+The demo is a retrieval assistant over the final English and Hindi rows, not a fine-tuned model.
+
+After a Hindi-speaking chemistry student tested the live page and reported wrong matches, the demo's retrieval was changed in three ways: the stored question counts three times as much as its answer, everyday words are mapped onto the dataset's terms, and a Hindi question (in Devanagari or Roman letters) is answered only from Hindi rows. These changes are in the demo page only. The evaluation scripts still use the original retriever, so the numbers above describe the datasets, not the tuned demo. It runs in the browser and sends nothing anywhere. No model was trained with AutoScientist: it needs about 1,000 rows, and we were not willing to pad a safety dataset with unreviewed rows to reach that.
 
 ## Limitations
 
@@ -161,7 +163,7 @@ The demo is a retrieval assistant over the final English and Hindi rows, not a f
 - The dataset is small and has not been reviewed by a safety officer. Review was done by reading each row against general lab safety practice.
 - The held-out test favours the seed: its key points were written alongside the seed, so seed wording matches them more easily than a correct paraphrase does. It checks for expected words, not correctness in general.
 - The held-out questions cover the seed's topics, so the 90 added questions on new topics are not measured by it.
-- The retrieval demo returns the closest stored answer and sometimes picks the wrong one (for example, "acid on my hand" can retrieve the acid dilution answer). It declines when similarity is low.
+- The retrieval demo returns the closest stored answer and can pick the wrong one. Matching is by words, so it cannot tell two chemicals with a shared name apart unless a row exists for each (sodium metal and sodium hydroxide were confused until we added a row). It declines when similarity is low.
 - The 90 added rows include paraphrases of the same intent (acid dilution appears several times, as do inhaled fumes and coat fires), so the number of new topics is smaller than 90.
 - The Hindi rows are machine-translated by Adaption, screened automatically and spot-checked. They have not been reviewed row by row by a fluent reader, and technical terms are sometimes left in English or transliterated.
 - The Hindi test questions were written by us after the runs, and the on-topic judgement is ours.
