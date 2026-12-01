@@ -29,10 +29,10 @@
 <body>
 <main>
   <h1>LabSafe Assistant</h1>
-  <p class="sub">Plain-language chemistry lab safety answers for first-year undergraduates.</p>
+  <p class="sub">Plain-language chemistry lab safety answers for first-year undergraduates, in English and Hindi.</p>
   <div class="warn">In an emergency, alert your lab instructor first. This assistant supports your lab's rules; it does not replace them.</div>
   <form id="form">
-    <input id="q" placeholder="e.g. a chemical got in my eye" autocomplete="off" aria-label="Your question">
+    <input id="q" placeholder="Ask in English or Hindi, e.g. a chemical got in my eye" autocomplete="off" aria-label="Your question">
     <button type="submit">Ask</button>
   </form>
   <div class="chips" id="chips"></div>
@@ -43,7 +43,8 @@
 const STOP = new Set("a an the i my me is are was do does did to of in on at for and or it this that what when why how can should with be if you your we they there from as into".split(" "));
 const PROMPT = ["instruction","prompt","question","input"], RESPONSE = ["response","completion","output","answer"];
 const MIN_SIMILARITY = 0.12;
-const tokens = t => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w));
+const HI_STOP = new Set("है हैं हूँ था थी के का की को में से पर और या तो ही भी क्या कैसे क्यों कब कौन मैं मेरा मेरी मेरे मुझे मुझसे यह वह इस उस एक कर करूं करना करें चाहिए सकता सकते लिए अगर यदि".split(" "));
+const tokens = t => (t.toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+/g) || []).filter(w => !STOP.has(w) && !HI_STOP.has(w));
 let rows = [], idf = {}, vectors = [];
 
 function vector(toks) {
@@ -85,18 +86,18 @@ function ask(question) {
   document.getElementById("out").prepend(card);
 }
 async function load() {
-  for (const file of ["data/adapted.jsonl", "data/seed.jsonl"]) {
+  let all = [];
+  for (const file of ["data/adapted.jsonl", "data/labsafe_hi.jsonl"]) {
     try {
       const res = await fetch(file);
-      if (!res.ok) continue;
-      build(parse(await res.text()));
-      document.getElementById("foot").textContent = rows.length + " answers loaded from " + file + ". Retrieval runs in your browser; nothing you type is sent anywhere.";
-      return;
-    } catch (e) { /* try the next file */ }
+      if (res.ok) all = all.concat(parse(await res.text()));
+    } catch (e) { /* skip a file that fails to load */ }
   }
-  document.getElementById("foot").textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server).";
+  if (!all.length) { document.getElementById("foot").textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server)."; return; }
+  build(all);
+  document.getElementById("foot").textContent = rows.length + " answers loaded (English and Hindi). Hindi answers are machine-translated. Retrieval runs in your browser; nothing you type is sent anywhere.";
 }
-["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "What is an SDS?"].forEach(text => {
+["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "मेरी आँख में रसायन चला गया", "क्या मैं अकेले प्रयोगशाला में काम कर सकता हूँ?"].forEach(text => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => ask(text);
   document.getElementById("chips").append(b);
 });

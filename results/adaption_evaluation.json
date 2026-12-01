@@ -5,18 +5,35 @@
     "input": "data/seed.jsonl (70 rows)",
     "settings": {
       "training_type": "Instruction dataset",
-      "recipes_on": ["Prompt Rephrase", "Prompt Deduplication", "Prompt Metadata Injection", "House Special", "Hallucination mitigation"],
-      "recipes_off": ["Reasoning traces", "Checklist verification"],
+      "recipes_on": [
+        "Prompt Rephrase",
+        "Prompt Deduplication",
+        "Prompt Metadata Injection",
+        "House Special",
+        "Hallucination mitigation"
+      ],
+      "recipes_off": [
+        "Reasoning traces",
+        "Checklist verification"
+      ],
       "length": "Concise",
       "blueprint": "v1 (see README)",
-      "expand": {"same_task_rows": 430, "same_domain_rows": 0, "other_domain_rows": 0}
+      "expand": {
+        "same_task_rows": 430,
+        "same_domain_rows": 0,
+        "other_domain_rows": 0
+      }
     },
     "cost_credits": 6,
     "output_rows": 497,
     "adaption_quality": {
-      "score_before": 6.0, "score_after": 7.4, "relative_improvement_pct": 23.3,
-      "grade_before": "C", "grade_after": "B",
-      "percentile_before": 7.5, "percentile_after": 14.4
+      "score_before": 6.0,
+      "score_after": 7.4,
+      "relative_improvement_pct": 23.3,
+      "grade_before": "C",
+      "grade_after": "B",
+      "percentile_before": 7.5,
+      "percentile_after": 14.4
     }
   },
   "run_2": {
@@ -24,8 +41,17 @@
     "input": "data/run2_input_reviewed_160.jsonl (the 160 reviewed rows from run 1)",
     "settings": {
       "training_type": "Instruction dataset",
-      "recipes_on": ["Prompt Deduplication", "House Special", "Hallucination mitigation"],
-      "recipes_off": ["Prompt Rephrase", "Prompt Metadata Injection", "Reasoning traces", "Checklist verification"],
+      "recipes_on": [
+        "Prompt Deduplication",
+        "House Special",
+        "Hallucination mitigation"
+      ],
+      "recipes_off": [
+        "Prompt Rephrase",
+        "Prompt Metadata Injection",
+        "Reasoning traces",
+        "Checklist verification"
+      ],
       "length": "Concise",
       "blueprint": "v2 (see README)",
       "expand": "none"
@@ -33,10 +59,25 @@
     "cost_credits": 2,
     "output_rows": 160,
     "adaption_quality": {
-      "score_before": 6.0, "score_after": 4.8, "relative_improvement_pct": -20.0,
-      "grade_before": "C", "grade_after": "D",
-      "percentile_before": 7.5, "percentile_after": 6.9
+      "score_before": 6.0,
+      "score_after": 4.8,
+      "relative_improvement_pct": -20.0,
+      "grade_before": "C",
+      "grade_after": "D",
+      "percentile_before": 7.5,
+      "percentile_after": 6.9
     },
     "decision": "Rejected after review; not used in the final dataset."
+  },
+  "run_3": {
+    "dataset_id": "cb1bafb6-97c7-4790-b426-ac5c30929f03",
+    "input": "data/translate_input_160_en.jsonl (the 160 reviewed rows)",
+    "flow": "Expand Your Dataset > Translate",
+    "language": "Hindi",
+    "share_translated_pct": 100,
+    "cost_credits": 2,
+    "output_rows": 320,
+    "hindi_rows": 160,
+    "hindi_rows_kept_after_script_screen": 150
   }
 }

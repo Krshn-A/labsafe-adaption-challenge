@@ -1,0 +1,93 @@
+{
+  "hindi_rows_from_adaption": 160,
+  "kept": 150,
+  "dropped_by_script_screen": 10,
+  "dropped": [
+    {
+      "prompt": "मुझे प्रकाश के संपर्क में आने पर संवेदनशील होने वाले रसायन को कैसे संभालना चाहिए?",
+      "foreign_characters": [
+        "ت",
+        "ح"
+      ],
+      "devanagari_share": 0.98
+    },
+    {
+      "prompt": "वाष्पशील सॉल्वेंट्स के लिए फ्यूम हुड का उपयोग करने का सही तरीका क्या है?",
+      "foreign_characters": [
+        "в",
+        "д",
+        "е",
+        "ж",
+        "и",
+        "н",
+        "я"
+      ],
+      "devanagari_share": 0.98
+    },
+    {
+      "prompt": "खोपड़ी और क्रॉसबोन्स के चित्र का क्या अर्थ है?",
+      "foreign_characters": [
+        "严",
+        "格"
+      ],
+      "devanagari_share": 0.93
+    },
+    {
+      "prompt": "एक पारे का थर्मामीटर टूट गया है। क्या मैं पारे को झाड़ू से साफ कर सकता हूँ?",
+      "foreign_characters": [
+        "а",
+        "д",
+        "е",
+        "й",
+        "л",
+        "н",
+        "ь"
+      ],
+      "devanagari_share": 0.97
+    },
+    {
+      "prompt": "यदि मुझे एक दरार वाला फ्लास्क मिले जिसमें अस्थिर तरल (volatile liquid) हो, तो प्रोटोकॉल क्या है?",
+      "foreign_characters": [
+        "а",
+        "д",
+        "е",
+        "й",
+        "л",
+        "н",
+        "ь"
+      ],
+      "devanagari_share": 0.9
+    },
+    {
+      "prompt": "कांच की छड़ का उपयोग करके विलयन को हिलाने का सुरक्षित तरीका क्या है?",
+      "foreign_characters": [
+        "。"
+      ],
+      "devanagari_share": 0.92
+    },
+    {
+      "prompt": "लेबल पर 'Danger' और 'Warning' शब्दों के बीच क्या अंतर है?",
+      "foreign_characters": [],
+      "devanagari_share": 0.82
+    },
+    {
+      "prompt": "रासायनिक अवशेष वाले उपयोग किए गए weigh boats का उचित निपटान मैं कैसे करूं?",
+      "foreign_characters": [],
+      "devanagari_share": 0.83
+    },
+    {
+      "prompt": "मुझे स्टॉक बोतल से रासायनिक पदार्थ की कितनी मात्रा लेनी चाहिए?",
+      "foreign_characters": [
+        "中",
+        "器",
+        "容"
+      ],
+      "devanagari_share": 0.97
+    },
+    {
+      "prompt": "मुझे अत्यधिक कंपन कर रहे centrifuge को कैसे संभालना चाहिए?",
+      "foreign_characters": [],
+      "devanagari_share": 0.85
+    }
+  ]
+}
