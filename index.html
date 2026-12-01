@@ -32,7 +32,7 @@
   <p class="sub">Plain-language chemistry lab safety answers for first-year undergraduates.</p>
   <div class="warn">In an emergency, alert your lab instructor first. This assistant supports your lab's rules; it does not replace them.</div>
   <form id="form">
-    <input id="q" placeholder="e.g. acid splashed on my hand" autocomplete="off" aria-label="Your question">
+    <input id="q" placeholder="e.g. a chemical got in my eye" autocomplete="off" aria-label="Your question">
     <button type="submit">Ask</button>
   </form>
   <div class="chips" id="chips"></div>
@@ -96,7 +96,7 @@ async function load() {
   }
   document.getElementById("foot").textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server).";
 }
-["Acid splashed on my hand", "My sleeve caught fire", "Can I pour leftovers down the sink?", "What is an SDS?"].forEach(text => {
+["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "What is an SDS?"].forEach(text => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => ask(text);
   document.getElementById("chips").append(b);
 });

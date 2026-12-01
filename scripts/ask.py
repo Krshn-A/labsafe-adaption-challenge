@@ -1,6 +1,6 @@
 """Command-line demo of the lab safety assistant.
 
-    python scripts/ask.py "acid on my hand"
+    python scripts/ask.py "a chemical got in my eye"
     python scripts/ask.py            (interactive)
 
 Answers come from data/adapted.jsonl when it exists, otherwise the seed.

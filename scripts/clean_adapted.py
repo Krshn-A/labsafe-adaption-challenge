@@ -3,7 +3,7 @@
     python scripts/clean_adapted.py            # writes data/adapted.jsonl + results/cleaning_report.json
     python scripts/clean_adapted.py --review   # print candidate rows for manual review
 
-Every generated row was read by hand. Rows are kept only if they fit the
+Every generated row was reviewed one by one. Rows are kept only if they fit the
 scope (a first-year undergraduate chemistry teaching lab) and the answer is
 safe and correct. Row numbers refer to lines of the raw export, which is
 committed unchanged in data/adaption_raw/.
