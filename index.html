@@ -5,47 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LabSafe Assistant</title>
 <style>
-  :root { --bg:#f6f7f4; --card:#fff; --ink:#1c2420; --muted:#5d6b64; --accent:#0f6b4f; --line:#d9dfda; --warn:#8a4b00; --warnbg:#fff4df; }
+  :root {
+    --bg:#f4f6fb; --card:#ffffff; --ink:#131a2b; --muted:#5b6478; --line:#dfe4ee;
+    --blue:#1f5eff; --blue-soft:#e8efff; --orange:#f26b1d; --orange-soft:#fff0e6;
+    --hero-a:#0b1f4d; --hero-b:#1f5eff; --hero-ink:#ffffff; --shadow:0 6px 24px rgba(19,26,43,.08);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#141917; --card:#1d2421; --ink:#e8eeea; --muted:#9aa9a1; --accent:#5fd0a6; --line:#2e3833; --warn:#ffcf87; --warnbg:#3a2c12; }
+    :root {
+      --bg:#0b1020; --card:#141b2f; --ink:#eef2fb; --muted:#9aa6c0; --line:#26304a;
+      --blue:#6f9bff; --blue-soft:#182646; --orange:#ff8a3d; --orange-soft:#3a2413;
+      --hero-a:#070d20; --hero-b:#1a3fae; --shadow:0 6px 24px rgba(0,0,0,.35);
+    }
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  p.sub { color:var(--muted); margin:0 0 16px; }
-  .warn { background:var(--warnbg); color:var(--warn); padding:10px 14px; border-radius:8px; margin-bottom:16px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif; }
+  header { background:linear-gradient(135deg, var(--hero-a), var(--hero-b)); color:var(--hero-ink); padding:36px 16px 72px; }
+  .wrap { max-width:780px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:44px; height:44px; border-radius:12px; background:var(--orange); display:grid; place-items:center; flex:none; }
+  .logo svg { width:26px; height:26px; }
+  h1 { font-size:1.75rem; margin:0; letter-spacing:-.01em; }
+  .tag { margin:10px 0 0; color:rgba(255,255,255,.85); max-width:56ch; }
+  .tag b { color:#ffc59e; font-weight:600; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px; }
+  .stat { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:12px 14px; }
+  .stat .n { font-size:1.6rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .stat:nth-child(odd) .n { color:#ffb37a; }
+  .stat:nth-child(even) .n { color:#a9c4ff; }
+  .stat .l { font-size:.8rem; color:rgba(255,255,255,.8); margin-top:2px; }
+  main { margin-top:-48px; padding:0 16px 48px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; }
   form { display:flex; gap:8px; }
-  input { flex:1; min-width:0; padding:12px; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  button { padding:12px 18px; font:inherit; color:#fff; background:#0f6b4f; border:0; border-radius:8px; cursor:pointer; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
-  .chips button { background:var(--card); color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
-  .answer { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:12px; }
-  .answer .q { color:var(--muted); font-size:.9rem; margin-bottom:6px; }
-  .answer .m { color:var(--muted); font-size:.8rem; margin-top:10px; }
-  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+  input { flex:1; min-width:0; padding:14px 16px; font:inherit; color:inherit; background:var(--bg); border:2px solid var(--line); border-radius:12px; outline:none; }
+  input:focus { border-color:var(--blue); }
+  button.ask { padding:14px 22px; font:inherit; font-weight:600; color:#fff; background:var(--orange); border:0; border-radius:12px; cursor:pointer; }
+  button.ask:hover { filter:brightness(1.06); }
+  .chips-label { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips button { font:inherit; font-size:.9rem; padding:7px 13px; border-radius:999px; cursor:pointer; border:1px solid transparent; }
+  .chips button.en { background:var(--blue-soft); color:var(--blue); }
+  .chips button.hi { background:var(--orange-soft); color:var(--orange); }
+  .chips button:hover { border-color:currentColor; }
+  .warn { display:flex; gap:10px; align-items:flex-start; background:var(--orange-soft); color:var(--ink); border-left:4px solid var(--orange); padding:12px 14px; border-radius:10px; margin:18px 0; font-size:.93rem; }
+  .warn svg { width:20px; height:20px; flex:none; margin-top:2px; color:var(--orange); }
+  #out { display:grid; gap:12px; }
+  .answer { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); animation:rise .25s ease-out; }
+  .answer.hi { border-left-color:var(--orange); }
+  .answer.none { border-left-color:var(--muted); }
+  @keyframes rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .answer { animation:none; } }
+  .answer .q { display:flex; gap:8px; align-items:baseline; color:var(--muted); font-size:.92rem; margin-bottom:8px; }
+  .badge { font-size:.7rem; font-weight:700; letter-spacing:.05em; padding:2px 8px; border-radius:999px; flex:none; }
+  .badge.en { background:var(--blue-soft); color:var(--blue); }
+  .badge.hi { background:var(--orange-soft); color:var(--orange); }
+  .answer .a { font-size:1.04rem; white-space:pre-line; }
+  .answer .m { color:var(--muted); font-size:.8rem; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); }
+  .empty { text-align:center; color:var(--muted); padding:28px 12px; border:1px dashed var(--line); border-radius:12px; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:26px; text-align:center; }
+  footer a { color:var(--blue); }
+  @media (max-width:520px) { h1 { font-size:1.4rem; } .stat .n { font-size:1.3rem; } button.ask { padding:14px 16px; } }
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+      </div>
+      <h1>LabSafe Assistant</h1>
+    </div>
+    <p class="tag">Chemistry lab safety in plain language for first-year students. Ask in <b>English</b>, <b>हिंदी</b>, or Hindi typed in English letters.</p>
+    <div class="stats" aria-label="Dataset size">
+      <div class="stat"><div class="n" id="n-en">160</div><div class="l">reviewed English answers</div></div>
+      <div class="stat"><div class="n" id="n-hi">150</div><div class="l">Hindi answers</div></div>
+      <div class="stat"><div class="n" id="n-syn">445</div><div class="l">everyday word variants understood</div></div>
+    </div>
+  </div>
+</header>
 <main>
-  <h1>LabSafe Assistant</h1>
-  <p class="sub">Plain-language chemistry lab safety answers for first-year undergraduates, in English and Hindi.</p>
-  <div class="warn">In an emergency, alert your lab instructor first. This assistant supports your lab's rules; it does not replace them.</div>
-  <form id="form">
-    <input id="q" placeholder="Ask in English or Hindi, e.g. a chemical got in my eye" autocomplete="off" aria-label="Your question">
-    <button type="submit">Ask</button>
-  </form>
-  <div class="chips" id="chips"></div>
-  <div id="out"></div>
-  <footer id="foot">Loading dataset…</footer>
+  <div class="wrap">
+    <div class="panel">
+      <form id="form">
+        <input id="q" placeholder="e.g. acid spilled on my hand  /  हाथ पर एसिड गिर गया" autocomplete="off" aria-label="Your question">
+        <button class="ask" type="submit">Ask</button>
+      </form>
+      <div class="chips-label">Try one</div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <div>In an emergency, alert your lab instructor first. This assistant supports your lab's rules; it does not replace them.</div>
+    </div>
+    <div id="out"><div class="empty" id="empty">Your answers will appear here.</div></div>
+    <footer>
+      <div id="foot">Loading dataset…</div>
+      <div><a href="https://github.com/Krshn-A/labsafe-adaption-challenge">Dataset, evaluation and write-up on GitHub</a></div>
+    </footer>
+  </div>
 </main>
 <script>
 const STOP = new Set("a an the i my me is are was do does did to of in on at for and or it this that what when why how can should with be if you your we they there from as into".split(" "));
+const HI_STOP = new Set("है हैं हूँ था थी के का की को में से पर और या तो ही भी क्या कैसे क्यों कब कौन मैं मेरा मेरी मेरे मुझे मुझसे यह वह इस उस एक कर करूं करना करें चाहिए सकता सकते लिए अगर यदि गया गई गए लिया ली दिया दी जाए जाएं जाता हो होगा होता होती रहा रही रहे अब अपने अपनी अपना कोई कुछ तरह वाला वाले".split(" "));
+const ROMAN_HINDI = new Set("hai hain ho hu hoon ab kar liya diya kya kyu kyun kyon kaise kab me mein ka ki ko se pe par nahi nahin karu karun karna gaya gayi raha rahi rahe sakte sakta sakti hota aa lag gir".split(" "));
 const PROMPT = ["instruction","prompt","question","input"], RESPONSE = ["response","completion","output","answer"];
 const MIN_SIMILARITY = 0.12;
-const HI_STOP = new Set("है हैं हूँ था थी के का की को में से पर और या तो ही भी क्या कैसे क्यों कब कौन मैं मेरा मेरी मेरे मुझे मुझसे यह वह इस उस एक कर करूं करना करें चाहिए सकता सकते लिए अगर यदि गया गई गए लिया ली दिया दी जाए जाएं जाता हो होगा होता होती रहा रही रहे अब अपने अपनी अपना कोई कुछ तरह वाला वाले".split(" "));
-const tokens = t => (t.toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+/g) || []).map(w => SYN[w] || w).filter(w => !STOP.has(w) && !HI_STOP.has(w));
 let rows = [], idf = {}, vectors = [], SYN = {};
+
+// Everyday words (एसिड, acid, haath) are mapped onto the terms the dataset uses.
+const tokens = t => (t.toLowerCase().match(/[a-z0-9]+|[ऀ-ॿ]+/g) || []).map(w => SYN[w] || w).filter(w => !STOP.has(w) && !HI_STOP.has(w));
 
 function vector(toks) {
   const tf = {}; toks.forEach(t => tf[t] = (tf[t] || 0) + 1);
@@ -57,12 +125,13 @@ function vector(toks) {
 }
 function build(data) {
   rows = data;
+  // The stored question counts three times as much as its answer, so a long answer
+  // that repeats a word cannot outrank the row whose question actually matches.
   const docs = rows.map(r => { const q = tokens(r.instruction); return q.concat(q, q, tokens(r.response)); }), df = {};
   docs.forEach(d => new Set(d).forEach(t => df[t] = (df[t] || 0) + 1));
   for (const t in df) idf[t] = Math.log((docs.length + 1) / (df[t] + 1)) + 1;
   vectors = docs.map(vector);
 }
-const ROMAN_HINDI = new Set("hai hain ho hu hoon ab kar liya diya kya kyu kyun kyon kaise kab me mein ka ki ko se pe par nahi nahin karu karun karna gaya gayi raha rahi rahe sakte sakta sakti hota aa lag gir".split(" "));
 // A Hindi question (Devanagari, or Hindi typed in Roman letters) is answered from the Hindi rows only.
 function isHindi(question) {
   if (/[ऀ-ॿ]/.test(question)) return true;
@@ -82,16 +151,22 @@ function parse(text) {
     return row;
   }).filter(r => r.instruction && r.response);
 }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 function ask(question) {
   if (!question.trim() || !rows.length) return;
+  const empty = document.getElementById("empty"); if (empty) empty.remove();
+  const hindi = isHindi(question);
   const [row, score] = best(question);
-  const card = document.createElement("div"); card.className = "answer";
-  const q = document.createElement("div"); q.className = "q"; q.textContent = question;
-  const a = document.createElement("div");
-  const m = document.createElement("div"); m.className = "m";
-  if (score < MIN_SIMILARITY) { a.textContent = "I don't have a reliable answer for that. Please ask your lab instructor."; }
-  else { a.textContent = row.response; m.textContent = "Matched: " + row.instruction; }
-  card.append(q, a, m);
+  const declined = score < MIN_SIMILARITY;
+  const card = el("div", "answer" + (declined ? " none" : hindi ? " hi" : ""));
+  const q = el("div", "q");
+  q.append(el("span", "badge " + (hindi ? "hi" : "en"), hindi ? "हिंदी" : "EN"), el("span", "", question));
+  card.append(q);
+  if (declined) {
+    card.append(el("div", "a", hindi ? "इसका भरोसेमंद जवाब मेरे पास नहीं है। कृपया अपने लैब शिक्षक से पूछें।" : "I don't have a reliable answer for that. Please ask your lab instructor."));
+  } else {
+    card.append(el("div", "a", row.response), el("div", "m", (hindi ? "मिलता-जुलता सवाल: " : "Matched question: ") + row.instruction));
+  }
   document.getElementById("out").prepend(card);
 }
 async function load() {
@@ -103,12 +178,17 @@ async function load() {
       if (res.ok) all = all.concat(parse(await res.text()));
     } catch (e) { /* skip a file that fails to load */ }
   }
-  if (!all.length) { document.getElementById("foot").textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server)."; return; }
+  const foot = document.getElementById("foot");
+  if (!all.length) { foot.textContent = "Could not load the dataset. Serve this folder over HTTP (python -m http.server)."; return; }
   build(all);
-  document.getElementById("foot").textContent = rows.length + " answers loaded (English and Hindi). Hindi answers are machine-translated. Retrieval runs in your browser; nothing you type is sent anywhere.";
+  document.getElementById("n-en").textContent = rows.filter(r => !r.hindi).length;
+  document.getElementById("n-hi").textContent = rows.filter(r => r.hindi).length;
+  document.getElementById("n-syn").textContent = Object.keys(SYN).length;
+  foot.textContent = "Hindi answers are machine-translated. Matching runs in your browser; nothing you type is sent anywhere.";
 }
-["A chemical got in my eye", "My sleeve caught fire", "Can I pour leftovers down the sink?", "केमिकल आँख में चला गया", "क्या मैं अकेले प्रयोगशाला में काम कर सकता हूँ?"].forEach(text => {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.onclick = () => ask(text);
+[["A chemical got in my eye", "en"], ["Acid splashed on my hand", "en"], ["Can I pour leftovers down the sink?", "en"],
+ ["हाथ पर एसिड गिर गया", "hi"], ["लैब में सैंडल पहन सकते हैं क्या", "hi"], ["gas leak ho rahi hai lab me", "hi"]].forEach(([text, lang]) => {
+  const b = el("button", lang, text); b.type = "button"; b.onclick = () => ask(text);
   document.getElementById("chips").append(b);
 });
 document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("q"); ask(i.value); i.value = ""; });
