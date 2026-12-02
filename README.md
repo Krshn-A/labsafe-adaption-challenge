@@ -15,7 +15,7 @@ A 70-row English seed became a reviewed, bilingual dataset of 315 rows, and an a
 | Reviewed English question-answer pairs | 70 | **160** |
 | Hindi question-answer pairs | 0 | **155** |
 | Hindi student questions answered on-topic (of 24) | 0 | **14** from the dataset alone, **18** in the live demo |
-| Everyday-phrased Hindi questions answered on-topic (of 14) | 0 | **6** from the dataset alone, **14** in the live demo |
+| Everyday-phrased Hindi questions answered on-topic (of 14) | 0 (5 matched, all to the wrong English answer) | **6** from the dataset alone, **14** in the live demo |
 | Topics covered | 10 categories | the same 10, plus gas leaks, gas cylinders, chemical storage, centrifuge faults, runaway reactions and more |
 | Adaption quality grade (run 1) | C, score 6.0, 7.5th percentile | **B, score 7.4, 14.4th percentile** |
 | English held-out test, fixed before any run | 66.3% | 65.1% (no gain) |
@@ -71,7 +71,7 @@ The seed and the held-out questions were written from scratch for this project, 
 
 ## How Adaption was used
 
-All runs used the Adaption web app. Settings and Adaption's scores are recorded in [`results/adaption_evaluation.json`](results/adaption_evaluation.json). Total cost: 16 credits.
+All runs used the Adaption web app. Settings and Adaption's scores are recorded in [`results/adaption_evaluation.json`](results/adaption_evaluation.json). Total cost: 14 of the 1,000 free credits.
 
 | Run | What it did | Outcome |
 |---|---|---|
