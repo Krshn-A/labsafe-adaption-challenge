@@ -2,44 +2,49 @@
 
 Submission for the Adaption Dataset Challenge (Hackyard x Adaption, Nov 16 to Dec 6, 2026).
 
-**[Try the live demo](https://krshn-a.github.io/labsafe-adaption-challenge/)** · Final dataset: [`data/adapted.jsonl`](data/adapted.jsonl) (English) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (Hindi)
+**[Try the live demo](https://krshn-a.github.io/labsafe-adaption-challenge/)** · Original dataset: [`data/seed.jsonl`](data/seed.jsonl) · Improved datasets: [`data/adapted.jsonl`](data/adapted.jsonl) (English) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (Hindi) · Evaluation results: [`results/`](results/)
 
 ![Demo: the same question answered in English, Hindi and Roman-letter Hindi](docs/labsafe_demo.gif)
 
-## Results at a glance
+## Before and after
 
-We wrote a 70-row seed, ran it through Adaption four times (three Adaptive Data runs and one Translate run), and reviewed what came back before keeping any of it.
+A 70-row English seed became a reviewed, bilingual dataset of 315 rows, and an assistant that could not answer a single Hindi question now answers most of them.
 
-| | Before (seed) | After |
+| | Before (seed) | After (with Adaption) |
 |---|---|---|
 | Reviewed English question-answer pairs | 70 | **160** |
 | Hindi question-answer pairs | 0 | **155** |
-| Hindi student questions answered on-topic (of 24) | 0 | **14** |
-| Everyday-phrased Hindi questions answered on-topic (of 14) | 6 without word map | **11** with word map |
-| Adaption quality grade, run 1 | C (6.0) | **B (7.4)** |
+| Hindi student questions answered on-topic (of 24) | 0 | **14** from the dataset alone, **18** in the live demo |
+| Everyday-phrased Hindi questions answered on-topic (of 14) | 0 | **6** from the dataset alone, **14** in the live demo |
+| Topics covered | 10 categories | the same 10, plus gas leaks, gas cylinders, chemical storage, centrifuge faults, runaway reactions and more |
+| Adaption quality grade (run 1) | C, score 6.0, 7.5th percentile | **B, score 7.4, 14.4th percentile** |
 | English held-out test, fixed before any run | 66.3% | 65.1% (no gain) |
 
-The Hindi checks were designed after the runs and judged by us; every match is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md). Details and caveats are in [Evaluation](#evaluation).
+How to read this table:
+
+- "From the dataset alone" uses the evaluation's original retriever. "In the live demo" adds the everyday-word map and matching changes made after user testing; the demo was tuned with some of the everyday-phrased questions in view, so treat 14 of 14 as an upper bound.
+- The Hindi checks were designed after the Adaption runs and "on-topic" is our own judgement. Every match is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md) so it can be checked.
+- The English held-out test did not improve, and we say so. It was written alongside the seed and only covers the seed's topics, so it cannot see the 90 added questions. Details are in [Evaluation](#evaluation).
 
 ## What we learned
 
-1. **Adaption's Translate was the clear win.** It carried our reviewed answers into Hindi without rewriting them, and it turned an assistant that could answer no Hindi question into one that answers most of them.
-2. **Expansion works as a source of candidates, not finished rows.** Of 427 generated rows, 259 were off-topic and 8 gave unsafe advice. 90 passed review.
-3. **A higher quality score did not mean safer advice.** Rewrite passes dropped first-aid steps and invented details even when the grade rose. Across four runs the score followed answer length: 7.5 for 461-word answers, 4.8 for the shortest and plainest.
-4. **Students do not type textbook Hindi.** The translation says अम्ल; students type एसिड, acid or "acid haath pe gir gaya". A small word map and testing by a Hindi-speaking chemistry student fixed matches the dataset alone could not.
+1. **Adaption's Translate was the clear win.** It carried our reviewed answers into Hindi without rewriting them: every number in the English answers (15 minutes, 20 minutes, 75%) appears in the Hindi answer in all 160 rows.
+2. **Expansion works as a source of candidates, not finished rows.** Of 427 generated rows, 259 were off-topic and 8 gave unsafe advice. 90 passed review and more than doubled the dataset.
+3. **A higher quality score did not mean safer advice.** Rewrite passes dropped first-aid steps and invented details even when the grade rose. Across the runs the score followed answer length: 7.5 for 461-word answers, 4.8 for the shortest and plainest.
+4. **Students do not type textbook Hindi.** The translation says अम्ल; students type एसिड, acid or "acid haath pe gir gaya". A word map and testing by a Hindi-speaking chemistry student fixed matches the dataset alone could not.
 
 ## How this maps to the judging criteria
 
 | Criterion | Where to look |
 |---|---|
 | Dataset quality and fit | [Dataset](#dataset): every kept row is in scope for a first-year teaching lab; unsafe and off-topic rows are removed and counted |
-| Measurable improvement | [Results at a glance](#results-at-a-glance) and [Evaluation](#evaluation), including the results that did not improve |
+| Measurable improvement | [Before and after](#before-and-after) and [Evaluation](#evaluation), including the results that did not improve |
 | Clear problem, users and value | [Use case and users](#use-case-and-users) |
 | Clear write-up of decisions, results and limits | [How Adaption was used](#how-adaption-was-used) for each run and decision, and [Limitations](#limitations) |
 
 ## Use case and users
 
-First-year undergraduates walk into a chemistry lab with a printed rule sheet and little idea why the rules exist or what to do when something goes wrong. LabSafe answers their questions ("acid on my hand, what now?", "can I pour this down the sink?") in short sentences: the action first, then the reason, pointing back to the lab instructor for anything serious.
+First-year undergraduates walk into a chemistry lab with a printed rule sheet and little idea why the rules exist or what to do when something goes wrong. LabSafe answers their questions ("acid on my hand, what now?", "can I pour this down the sink?") with the action first, then the reason, pointing back to the lab instructor for anything serious.
 
 Users: first-year chemistry and chemical engineering students, and the teaching assistants who brief them. Many first-year students in India studied science in Hindi at school and meet English-only lab rules for the first time at university, and plain-language lab safety material in Hindi is scarce. The Hindi rows are for them.
 
@@ -47,26 +52,33 @@ Users: first-year chemistry and chemical engineering students, and the teaching 
 
 | File | What it is |
 |---|---|
-| `data/seed.jsonl` | 70 instruction/response pairs across 10 categories (PPE, handling, fire, spills, glassware, waste, emergencies, labels, equipment, conduct) |
-| `data/adapted.jsonl` | **Final dataset.** 160 reviewed rows: 70 seed questions plus 90 questions generated by Adaption |
-| `data/labsafe_hi.jsonl` | 155 Hindi rows: Adaption's translation of the 160 reviewed rows, each paired by `id` with its English source, minus 5 removed by an automatic check |
+| `data/seed.jsonl` | **Original dataset.** 70 question-answer pairs across 10 categories (PPE, handling, fire, spills, glassware, waste, emergencies, labels, equipment, conduct) |
+| `data/adapted.jsonl` | **Improved English dataset.** 160 reviewed rows: the 70 seed questions plus 90 questions generated by Adaption |
+| `data/labsafe_hi.jsonl` | **Improved Hindi dataset.** 155 rows: Adaption's translation of the 160 reviewed rows, each paired by `id` with its English source, minus 5 removed by an automatic check |
+| `data/heldout_eval.jsonl` | 24 held-out student questions with the key points a safe answer must contain (fixed before any run) |
 | `data/heldout_eval_hi.jsonl` | 24 Hindi student questions (added after the runs) |
 | `data/heldout_eval_hi_colloquial.jsonl` | 14 Hindi questions in everyday phrasing (added after the runs) |
 | `data/hindi_synonyms.json` | Everyday-word map used by the demo: 445 variants mapped to 140 terms |
-| `data/team_added.jsonl` | Rows we wrote after user testing found a dangerous near-miss (sodium metal on skin was matched to the sodium hydroxide answer). Used by the demo only; not part of the evaluated datasets |
-| `data/heldout_eval.jsonl` | 24 held-out student questions with the key points a safe answer must contain |
-| `data/adaption_raw/` | Adaption's exports for both runs, unchanged. **Unreviewed, contains unsafe answers, not for use** |
+| `data/team_added.jsonl` | One question (in English and Hindi) that we wrote after user testing found a dangerous near-miss: sodium metal on skin was matched to the sodium hydroxide answer. Used by the demo only; not part of the evaluated datasets |
+| `data/adaption_raw/` | Adaption's exports for every run, unchanged. **Unreviewed, contains unsafe answers, not for use** |
 | `data/stage_*_unreviewed.jsonl` | Adaption's answers at each stage before review, used only for the comparison below. **Not for use** |
 
-Format: JSONL with `instruction`, `response`, `category` and `source` columns. `source` is `seed` (original answer kept), `seed_adapted` (Adaption's rewrite kept) or `adaption_expanded` (generated by Adaption).
+Format: JSONL. The English files have `instruction`, `response`, `category` and `source`; the Hindi file has `id`, `instruction`, `response`, `language` and `source`. `source` is `seed` (original answer kept), `seed_adapted` (Adaption's rewrite kept), `adaption_expanded` (generated by Adaption) or `adaption_translated`.
 
 ### Source and licence
 
-The seed and the held-out questions were written from scratch for this project, not copied or scraped. They restate widely taught general lab safety practice and copy no text from any handbook or website. No personal or confidential data is included. The seed, the held-out set and the code are released under CC BY 4.0 (see `LICENSE`). Rows and rewrites generated by Adaption (`source` of `seed_adapted` or `adaption_expanded`, and everything in `data/adaption_raw/`) are platform output from a free-plan account and are shared subject to Adaption's terms.
+The seed and the held-out questions were written from scratch for this project, not copied or scraped. They restate widely taught general lab safety practice and copy no text from any handbook or website. No personal or confidential data is included. The seed, the held-out sets and the code are released under CC BY 4.0 (see `LICENSE`). Rows generated, rewritten or translated by Adaption, and everything in `data/adaption_raw/`, are platform output from a free-plan account and are shared subject to Adaption's terms.
 
 ## How Adaption was used
 
-Both runs used the Adaption web app (Improve Data Quality). Settings and Adaption's scores are recorded in `results/adaption_evaluation.json`.
+All runs used the Adaption web app. Settings and Adaption's scores are recorded in [`results/adaption_evaluation.json`](results/adaption_evaluation.json). Total cost: 16 credits.
+
+| Run | What it did | Outcome |
+|---|---|---|
+| 1 | Adaptive Data on the seed, with expansion | 90 of 427 generated rows and 40 of 70 rewritten answers kept after review |
+| 2 | Adaptive Data on the reviewed rows, corrected Blueprint | Rejected |
+| 3 | Translate to Hindi (run twice) | 155 of 160 rows kept |
+| 4 | Adaptive Data on the reviewed rows, default recipe | Highest score, not used |
 
 ### Run 1: adapt and expand the seed
 
@@ -103,10 +115,10 @@ Result: **rejected.** Answers were easier to read, but the rewrite invented deta
 
 ### Run 3: translate the reviewed rows into Hindi
 
-- Input: the 160 reviewed English rows. Expand Your Dataset, Translate, Hindi, 100% of rows. Cost: 2 credits per run, run twice (see below). Output: 320 rows (160 original, 160 Hindi).
-- Unlike the rewrite passes, translation kept the content of our reviewed answers. On the pairs we compared by hand, the Hindi carried the same steps and numbers as the English.
+- Input: the 160 reviewed English rows. Expand Your Dataset, Translate, Hindi, 100% of rows. Cost: 2 credits per run. Output: 320 rows (160 original, 160 Hindi).
+- Unlike the rewrite passes, translation kept the content of our reviewed answers.
 - Adaption returns translated rows shuffled and without ids, so we ran the translation a second time with a number at the start of each question ("(017) How do I ..."). All 160 numbers survived, which let us pair every Hindi row with its English source. The first, unpaired run is kept in `data/adaption_raw/` but is not used.
-- An automatic check (`scripts/build_hindi.py`) then compared each pair. Every number in the English answers (15 minutes, 20 minutes, 75%) appears in the Hindi answer in all 160 rows. It removed 5 rows: 2 contained stray Cyrillic letters inside a Hindi sentence and 3 were left mostly in English. 155 rows remain.
+- An automatic check (`scripts/build_hindi.py`) then compared each pair. Every number in the English answers appears in the Hindi answer in all 160 rows. It removed 5 rows: 2 contained stray Cyrillic letters inside a Hindi sentence and 3 were left mostly in English. 155 rows remain.
 - [`results/hindi_review.csv`](results/hindi_review.csv) lists every English row beside its Hindi translation for a fluent reader to mark. The Hindi rows have been checked automatically and spot-checked by hand, not yet reviewed one by one.
 
 ### Run 4: Adaption's default recipe, no Blueprint
@@ -117,13 +129,13 @@ Result: Adaption's best score for this project (6.0 to 7.5, grade B, percentile 
 
 ## Evaluation
 
-The held-out questions and the scoring code were committed in [`52a2cdb`](https://github.com/Krshn-A/labsafe-adaption-challenge/commit/52a2cdb) before the first Adaption run, and the matching logic has not been changed since.
+The English held-out questions and the scoring code were committed in [`52a2cdb`](https://github.com/Krshn-A/labsafe-adaption-challenge/commit/52a2cdb) before the first Adaption run, and the matching logic has not been changed since.
 
 1. **Adaption's own evaluation**: grade, score and percentile before and after each run.
-2. **Intrinsic metrics** (`scripts/evaluate.py`): rows, answer length, Flesch reading ease, share of answers that name the instructor or medical help.
-3. **Held-out key-point coverage**: for each of 24 held-out questions, the demo's retriever picks the best answer in the dataset and we measure the share of required key points that answer contains.
+2. **Intrinsic metrics** (`scripts/evaluate.py`): rows, answer length, Flesch reading ease.
+3. **Held-out key-point coverage**: for each of 24 held-out questions, a TF-IDF retriever picks the best answer in the dataset and we measure the share of required key points that answer contains.
 
-### Results
+### English results
 
 | Stage | Rows | Adaption grade (score) | Held-out coverage | Fully covered (of 24) | Reading ease | Mean answer words |
 |---|---|---|---|---|---|---|
@@ -136,7 +148,11 @@ The held-out questions and the scoring code were committed in [`52a2cdb`](https:
 
 Note on the run 1 grade: Adaption reports one score for the run (6.0 to 7.4). Its Measure tab labels that version "Adapted, 70 rows" while showing a dataset size of 497, so we cannot tell whether the score covers the 70 rewritten rows or all 497.
 
-### Hindi check (added after the runs)
+What improved: the dataset more than doubled in reviewed rows (70 to 160) and now covers topics the seed did not. Review mattered: it lifted coverage from 50.6% for the raw Adaption output to 65.1%. Adaption's grade for run 1 rose from C to B.
+
+What did not improve: held-out coverage against the seed, and readability. The final dataset matches the seed on coverage (65.1% against 66.3%) and is harder to read (46.7 against 69.2), because Adaption's answers are about twice as long and more formal.
+
+### Hindi results (checks added after the runs)
 
 `scripts/evaluate_hindi.py` asks 24 Hindi student questions (translations of the held-out questions) using the same retrieval with a Devanagari-aware tokenizer.
 
@@ -144,53 +160,50 @@ Note on the run 1 grade: Adaption reports one score for the run (6.0 to 7.4). It
 |---|---|---|
 | English only (160 rows) | 0 of 24 (all declined) | 0 |
 | With Hindi rows (155 rows) | 24 of 24 | 14 of 24 |
+| Live demo, after user testing | 24 of 24 | 18 of 24 |
 
 **Everyday phrasing.** Adaption's translation uses formal Hindi (अम्ल, रसायन, प्रयोगशाला), but students type the English word in Hindi script (एसिड, केमिकल, लैब), mix in English, or type Hindi in Roman letters ("acid haath pe gir gaya"). The demo therefore maps 445 everyday variants onto 140 terms the dataset uses (`data/hindi_synonyms.json`). On 14 everyday-phrased questions:
 
 | Hindi dataset | Matched | On-topic answer |
 |---|---|---|
 | Without the word map | 11 of 14 | 6 of 14 |
-| With the word map | 14 of 14 | 11 of 14 |
+| With the word map, evaluation retriever | 14 of 14 | 11 of 14 |
+| Live demo, after user testing | 14 of 14 | 14 of 14 |
 
-Two questions got worse with the map (both versions of "acid fell on my hand" now retrieve the acid dilution answer under the evaluation's retriever), and Roman-letter Hindi is only partly covered: the map knows nouns such as haath and aankh, not verbs or grammar words.
+The live-demo rows were measured by running the same questions through the published page. The demo was tuned after a Hindi-speaking chemistry student reported wrong matches, with some of these everyday questions in view, so its numbers are optimistic. "On-topic" is our own judgement of whether the matched question is the one being asked; every match from the evaluation script is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md). These checks were designed after seeing the earlier results, so they carry less weight than the frozen English test.
 
-"On-topic" is our own judgement of whether the matched question is the one being asked. Every match is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md) so it can be checked. This check was designed after seeing the earlier results, so it carries less weight than the frozen test above.
-
-What improved: the dataset more than doubled in reviewed rows (70 to 160) and now covers topics the seed did not, such as gas leaks, gas cylinders, chemical storage, centrifuge faults and runaway reactions. Adaption's grade for run 1 rose from C to B.
-
-What did not improve: held-out coverage and readability. The final dataset matches the seed on coverage (65.1% against 66.3%) and is harder to read (46.7 against 69.2), because Adaption's answers are about twice as long and more formal.
-
-Reproduce:
+### Reproduce
 
 ```
 python scripts/clean_adapted.py
+python scripts/build_hindi.py
 python scripts/evaluate.py data/seed.jsonl --out results/seed_metrics.json
 python scripts/evaluate.py data/adapted.jsonl --out results/adapted_metrics.json
 python scripts/evaluate.py --compare results/seed_metrics.json results/adapted_metrics.json
+python scripts/evaluate_hindi.py
 ```
 
 ## Demo
 
 - Live: https://krshn-a.github.io/labsafe-adaption-challenge/
 - Locally in a browser: `python -m http.server`, then http://localhost:8000
-- Command line: `python scripts/ask.py "a chemical got in my eye"`
+- Command line (English only): `python scripts/ask.py "a chemical got in my eye"`
 
-The demo is a retrieval assistant over the final English and Hindi rows, not a fine-tuned model.
+The demo is a retrieval assistant over the final English and Hindi rows, not a fine-tuned model. It runs in the browser and sends nothing anywhere. No model was trained with AutoScientist: it needs about 1,000 rows, and we were not willing to pad a safety dataset with unreviewed rows to reach that.
 
-After a Hindi-speaking chemistry student tested the live page and reported wrong matches, the demo's retrieval was changed in three ways: the stored question counts three times as much as its answer, everyday words are mapped onto the dataset's terms, and a Hindi question (in Devanagari or Roman letters) is answered only from Hindi rows. These changes are in the demo page only. The evaluation scripts still use the original retriever, so the numbers above describe the datasets, not the tuned demo. It runs in the browser and sends nothing anywhere. No model was trained with AutoScientist: it needs about 1,000 rows, and we were not willing to pad a safety dataset with unreviewed rows to reach that.
+After a Hindi-speaking chemistry student tested the live page and reported wrong matches, the demo's retrieval was changed in three ways: the stored question counts three times as much as its answer, everyday words are mapped onto the dataset's terms, and a Hindi question (in Devanagari or Roman letters) is answered only from Hindi rows. These changes are in the demo page only. The evaluation scripts still use the original retriever, so the dataset numbers above describe the datasets, not the tuned demo.
 
 ## Limitations
 
 - General guidance only. Local lab rules, the instructor and the safety data sheet always take priority.
-- The dataset is small and has not been reviewed by a safety officer. Review was done by reading each row against general lab safety practice.
-- The held-out test favours the seed: its key points were written alongside the seed, so seed wording matches them more easily than a correct paraphrase does. It checks for expected words, not correctness in general.
-- The held-out questions cover the seed's topics, so the 90 added questions on new topics are not measured by it.
-- The retrieval demo returns the closest stored answer and can pick the wrong one. Matching is by words, so it cannot tell two chemicals with a shared name apart unless a row exists for each (sodium metal and sodium hydroxide were confused until we added a row). It declines when similarity is low.
+- The dataset is small and has not been reviewed by a safety officer. Review was done by checking each row against general lab safety practice.
+- The English held-out test favours the seed: its key points were written alongside the seed, so seed wording matches them more easily than a correct paraphrase does. It checks for expected words, not correctness in general, and it does not cover the 90 added questions on new topics.
 - The 90 added rows include paraphrases of the same intent (acid dilution appears several times, as do inhaled fumes and coat fires), so the number of new topics is smaller than 90.
 - The Hindi rows are machine-translated by Adaption, checked automatically against their English source and spot-checked. They have not been reviewed row by row by a fluent reader, and technical terms are sometimes left in English or transliterated.
 - The Hindi test questions were written by us after the runs, and the on-topic judgement is ours.
-- The everyday-word map is hand-written and small. It was built by the same people who wrote the everyday-phrasing questions, so that check is optimistic.
+- The everyday-word map is hand-written and small, and Roman-letter Hindi is only partly covered: the map knows nouns such as haath and aankh, not verbs or grammar words.
+- The retrieval demo returns the closest stored answer and can pick the wrong one. Matching is by words, so it cannot tell two chemicals with a shared name apart unless a row exists for each (sodium metal and sodium hydroxide were confused until we added a row). It declines when similarity is low.
 
 ## Team
 
-Solo: [Krshn-A](https://github.com/Krshn-A)
+Solo: Krishna Gaur ([Krshn-A](https://github.com/Krshn-A))
