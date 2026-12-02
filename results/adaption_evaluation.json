@@ -105,6 +105,19 @@
     "cost_credits": 2,
     "output_rows": 320,
     "hindi_rows": 160,
-    "hindi_rows_kept_after_script_screen": 150
+    "hindi_rows_kept_after_script_screen": 150,
+    "note": "First translation run; rows could not be paired with their source, so it is not used."
+  },
+  "run_5": {
+    "dataset_id": "3aef9e7f-538a-42fe-947f-c3b25bf732f6",
+    "input": "data/translate_input_160_en_ids.jsonl (the 160 reviewed rows with a numeric id at the start of each question)",
+    "flow": "Expand Your Dataset > Translate",
+    "language": "Hindi",
+    "share_translated_pct": 100,
+    "cost_credits": 2,
+    "output_rows": 320,
+    "hindi_rows": 160,
+    "hindi_rows_paired_with_source": 160,
+    "hindi_rows_kept_after_checks": 155
   }
 }
