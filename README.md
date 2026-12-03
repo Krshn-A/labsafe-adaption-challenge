@@ -53,7 +53,7 @@ Three of the 25 rows in [`results/sample_rows.md`](results/sample_rows.md), whic
 
 | Criterion | Where to look |
 |---|---|
-| Dataset quality and fit | [Dataset](#dataset): every kept row is in scope for a first-year teaching lab; unsafe and off-topic rows are removed and counted |
+| Dataset quality and fit | [Dataset](#dataset): every kept row is in scope for a first-year teaching lab; rows whose main advice was unsafe or off-topic are removed and counted, and the two kept rows that still carry an unhelpful sentence are named in [Limitations](#limitations) |
 | Measurable improvement | [Before and after](#before-and-after) and [Evaluation](#evaluation), including the results that did not improve |
 | Clear problem, users and value | [Use case and users](#use-case-and-users) |
 | Clear write-up of decisions, results and limits | [How Adaption was used](#how-adaption-was-used) for each run and decision, and [Limitations](#limitations) |
@@ -216,7 +216,7 @@ After a Hindi-speaking chemistry student tested the live page and reported wrong
 - The dataset is small and has not been reviewed by a safety officer. Review was done by checking each row against general lab safety practice.
 - The English held-out test favours the seed: its key points were written alongside the seed, so seed wording matches them more easily than a correct paraphrase does. It checks for expected words, not correctness in general, and it does not cover the 90 added questions on new topics.
 - The 90 added rows include paraphrases of the same intent (acid dilution appears several times, as do inhaled fumes and coat fires), so the number of new topics is smaller than 90.
-- Some kept answers still carry run 1's over-cautious instructor wording. For example, the kept answer on carrying a beaker of hot liquid ends "Do not attempt to clean up hot chemical spills or treat burns yourself", which sits badly beside the burn answer (cool running water for 20 minutes).
+- Review removed rows whose main advice was unsafe, but 2 of the 160 kept rows (rows 7 and 104, on carrying a beaker of hot liquid and on using a hot plate) still carry a side sentence from run 1's Blueprint telling the student not to deal with a burn themselves. That conflicts with the dataset's own burn answer (cool running water for 20 minutes). Their main advice is sound, so they were kept unedited rather than hand-altered; the same sentence is in their Hindi translations. We found this by searching all 160 answers for "do not attempt" and "yourself": 33 answers contain such a sentence, and the other 31 are appropriate (do not neutralise an acid burn, do not clean up a large spill, do not hunt for a gas leak).
 - The Hindi sample in `results/sample_rows.md` shows the translation's weak spots: an English word left in place ("spills") and a wrong word for stirring (सराबोर) in the acid dilution answer.
 - The Hindi rows are machine-translated by Adaption, checked automatically against their English source and spot-checked. They have not been reviewed row by row by a fluent reader, and technical terms are sometimes left in English or transliterated.
 - The Hindi test questions were written by us after the runs, and the on-topic judgement is ours.
