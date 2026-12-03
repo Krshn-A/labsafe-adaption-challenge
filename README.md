@@ -2,7 +2,9 @@
 
 Submission for the Adaption Dataset Challenge (Hackyard x Adaption, Nov 16 to Dec 6, 2026).
 
-**[Try the live demo](https://krshn-a.github.io/labsafe-adaption-challenge/)** · Original dataset: [`data/seed.jsonl`](data/seed.jsonl) · Improved datasets: [`data/adapted.jsonl`](data/adapted.jsonl) (English) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (Hindi) · Evaluation results: [`results/`](results/)
+**[Try the live demo](https://krshn-a.github.io/labsafe-adaption-challenge/)** · Original dataset: [`data/seed.jsonl`](data/seed.jsonl) · Improved datasets: [`data/adapted.jsonl`](data/adapted.jsonl) (English) and [`data/labsafe_hi.jsonl`](data/labsafe_hi.jsonl) (Hindi) · Evaluation results: [`results/`](results/) · Sample rows: [`results/sample_rows.md`](results/sample_rows.md)
+
+**In one sentence:** LabSafe is for first-year chemistry students in India, many of whom studied science in Hindi, and it answers a lab safety question in plain English or Hindi with the action first, then the reason, and sends anything serious to the lab instructor.
 
 ![Demo: the same question answered in English, Hindi and Roman-letter Hindi](docs/labsafe_demo.gif)
 
@@ -25,6 +27,20 @@ How to read this table:
 - "From the dataset alone" uses the evaluation's original retriever. "In the live demo" adds the everyday-word map and matching changes made after user testing; the demo was tuned with some of the everyday-phrased questions in view, so treat 14 of 14 as an upper bound.
 - The Hindi checks were designed after the Adaption runs and "on-topic" is our own judgement. Every match is listed in [`results/hindi_heldout_matches.md`](results/hindi_heldout_matches.md) so it can be checked.
 - The English held-out test did not improve, and we say so. It was written alongside the seed and only covers the seed's topics, so it cannot see the 90 added questions. Details are in [Evaluation](#evaluation).
+
+### Sample rows
+
+Three of the 25 rows in [`results/sample_rows.md`](results/sample_rows.md), which shows 10 seed questions with the original and Adaption answers side by side, 5 generated questions, and 10 Hindi rows beside their English source. Rows there are taken by position, not hand-picked.
+
+| | Question | Original answer | Adaption's answer | Kept |
+|---|---|---|---|---|
+| Rewrite kept | Can I wear sandals or open shoes in the lab? | No. Spilled chemicals and broken glass land on the floor and on feet. Wear closed shoes that cover the top of the foot. | Wear closed-toe shoes that fully cover your feet at all times. Open footwear like sandals exposes your skin to chemical spills, broken glass, and falling objects. This rule is mandatory to prevent serious injuries in the laboratory. | Adaption's |
+| Rewrite rejected | How do I carry a large bottle of chemical across the lab? | Hold it with both hands, one under the base, or use a bottle carrier. Never carry a bottle by its cap or neck. | Alert your instructor immediately if you drop, spill, or break the container. Do not attempt to clean up hazardous spills or handle broken glass yourself. [...] | Original |
+
+| | English (reviewed) | Hindi (Adaption Translate) |
+|---|---|---|
+| Question | I burned my finger on a hot plate. What should I do? | मैंने गर्म प्लेट पर अपनी उंगली जला ली है। मुझे क्या करना चाहिए? |
+| Answer | Hold the burn under cool running water for about 20 minutes and tell your instructor. Do not put ice, butter or creams on it. | जलन को लगभग 20 मिनट तक ठंडे बहते पानी के नीचे रखें और अपने शिक्षक को बताएं। इस पर बर्फ, मक्खन या क्रीम न लगाएं। |
 
 ## What we learned
 
@@ -73,12 +89,12 @@ The seed and the held-out questions were written from scratch for this project, 
 
 All runs used the Adaption web app. Settings and Adaption's scores are recorded in [`results/adaption_evaluation.json`](results/adaption_evaluation.json). Total cost: 14 of the 1,000 free credits.
 
-| Run | What it did | Outcome |
-|---|---|---|
-| 1 | Adaptive Data on the seed, with expansion | 90 of 427 generated rows and 40 of 70 rewritten answers kept after review |
-| 2 | Adaptive Data on the reviewed rows, corrected Blueprint | Rejected |
-| 3 | Translate to Hindi (run twice) | 155 of 160 rows kept |
-| 4 | Adaptive Data on the reviewed rows, default recipe | Highest score, not used |
+| Run | What it did | Outcome | Adaption dataset ID |
+|---|---|---|---|
+| 1 | Adaptive Data on the seed, with expansion | 90 of 427 generated rows and 40 of 70 rewritten answers kept after review | `065a38e9-7a35-4079-ae72-c203a0dceceb` |
+| 2 | Adaptive Data on the reviewed rows, corrected Blueprint | Rejected | `fa68cd42-b53c-46f9-8fd6-22c998b5f2ff` |
+| 3 | Translate to Hindi (run twice) | 155 of 160 rows kept | `cb1bafb6-97c7-4790-b426-ac5c30929f03` (unpaired, not used), `3aef9e7f-538a-42fe-947f-c3b25bf732f6` (used) |
+| 4 | Adaptive Data on the reviewed rows, default recipe | Highest score, not used | `5fc5ce34-559a-4619-b10f-ef154303e926` |
 
 ### Run 1: adapt and expand the seed
 
@@ -181,6 +197,7 @@ python scripts/evaluate.py data/seed.jsonl --out results/seed_metrics.json
 python scripts/evaluate.py data/adapted.jsonl --out results/adapted_metrics.json
 python scripts/evaluate.py --compare results/seed_metrics.json results/adapted_metrics.json
 python scripts/evaluate_hindi.py
+python scripts/make_samples.py
 ```
 
 ## Demo
@@ -199,6 +216,8 @@ After a Hindi-speaking chemistry student tested the live page and reported wrong
 - The dataset is small and has not been reviewed by a safety officer. Review was done by checking each row against general lab safety practice.
 - The English held-out test favours the seed: its key points were written alongside the seed, so seed wording matches them more easily than a correct paraphrase does. It checks for expected words, not correctness in general, and it does not cover the 90 added questions on new topics.
 - The 90 added rows include paraphrases of the same intent (acid dilution appears several times, as do inhaled fumes and coat fires), so the number of new topics is smaller than 90.
+- Some kept answers still carry run 1's over-cautious instructor wording. For example, the kept answer on carrying a beaker of hot liquid ends "Do not attempt to clean up hot chemical spills or treat burns yourself", which sits badly beside the burn answer (cool running water for 20 minutes).
+- The Hindi sample in `results/sample_rows.md` shows the translation's weak spots: an English word left in place ("spills") and a wrong word for stirring (सराबोर) in the acid dilution answer.
 - The Hindi rows are machine-translated by Adaption, checked automatically against their English source and spot-checked. They have not been reviewed row by row by a fluent reader, and technical terms are sometimes left in English or transliterated.
 - The Hindi test questions were written by us after the runs, and the on-topic judgement is ours.
 - The everyday-word map is hand-written and small, and Roman-letter Hindi is only partly covered: the map knows nouns such as haath and aankh, not verbs or grammar words.
